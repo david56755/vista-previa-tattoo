@@ -12,7 +12,7 @@ h2{font:400 clamp(2.5rem,4.9vw,4.2rem)/1.08 var(--titulo);text-wrap:balance}
 :focus-visible{outline:3px solid var(--hueso);outline-offset:4px}
 .saltar{position:absolute;left:-999px;background:var(--hueso);color:var(--negro);padding:.75rem 1rem;z-index:9}
 .saltar:focus{left:1rem;top:1rem}
-.borrador{background:var(--mesa);color:var(--humo);padding:.6rem var(--lado);font-size:.95rem}
+.borrador{background:var(--mesa);color:var(--humo);padding:.6rem calc(var(--lado) + 9rem) .6rem var(--lado);font-size:.95rem}
 
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:3.35rem;padding:.7rem 1.6rem;border-radius:.25rem;font-weight:650;text-decoration:none;text-align:center;transition:background-color .15s}
 .boton-wa{background:var(--wa);color:#04130a}
