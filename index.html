@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madrazo | Productos para tatuar</title>
+<meta name="description" content="Productos para tatuadores y estudios. Elige lo que necesitas y pide informes por WhatsApp.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M7 24 10 8l6 9 6-9 3 16' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="letras/letras.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saltar" href="#pedido">Ir a pedir informes</a>
+<p class="borrador" id="borrador" hidden></p>
+
+<button class="ver-carrito" id="ver-carrito" type="button">Carrito <span id="cuenta">0</span></button>
+
+<header class="portada">
+  <img class="portada-foto" src="fotos/portada.webp" alt="Manos con guantes negros tatuando una flor a color" fetchpriority="high">
+  <div class="portada-texto">
+    <h1 class="letrero">Madrazo</h1>
+    <p class="lema">Productos para tatuar. Arma tu lista y pide informes por WhatsApp.</p>
+    <div class="acciones">
+      <a class="boton boton-wa" href="#" data-wa="directo">Pedir informes por WhatsApp</a>
+      <a class="enlace-claro" href="#productos">Ver productos</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="flash" id="productos" aria-labelledby="t-productos">
+    <div class="intro">
+      <h2 id="t-productos">¿Qué te hace falta en tu estación?</h2>
+      <p>Toca lo que te interesa y se agrega a tu carrito.</p>
+    </div>
+    <img class="flash-foto" src="fotos/estacion.webp" alt="Tatuador con guantes preparando su máquina frente a la estación" loading="lazy">
+    <div class="hoja" id="hoja" role="group" aria-labelledby="t-productos"></div>
+  </section>
+
+  <section class="pedido" id="pedido" aria-labelledby="t-pedido">
+    <form class="datos" id="formulario">
+      <h2 id="t-pedido">Tu mensaje ya casi está</h2>
+      <fieldset>
+        <legend>¿Para quién es?</legend>
+        <label><input type="radio" name="quien" value="Soy tatuador(a)" checked><span>Tatúo por mi cuenta</span></label>
+        <label><input type="radio" name="quien" value="Tengo un estudio"><span>Tengo un estudio</span></label>
+        <label><input type="radio" name="quien" value="Quiero vender sus productos"><span>Quiero revender</span></label>
+      </fieldset>
+      <label class="campo">¿En qué ciudad estás?
+        <input id="ciudad" type="text" autocomplete="address-level2" maxlength="60">
+      </label>
+      <label class="campo"><span>¿Algo más? <span class="opcional">(opcional)</span></span>
+        <textarea id="nota" rows="2" maxlength="300"></textarea>
+      </label>
+    </form>
+
+    <div class="chat">
+      <p class="chat-titulo">Así se va a enviar</p>
+      <p class="burbuja" id="mensaje" aria-live="polite"></p>
+      <a class="boton boton-wa" href="#" data-wa="lista">Enviar por WhatsApp</a>
+      <p class="aviso" id="aviso" role="status"></p>
+      <p class="privado">Se abre tu WhatsApp con el texto listo. Tu carrito se queda en este dispositivo.</p>
+    </div>
+  </section>
+
+  <section class="mayoreo" aria-labelledby="t-mayoreo">
+    <img src="fotos/mayoreo.webp" alt="" loading="lazy">
+    <div class="mayoreo-texto">
+    <h2 id="t-mayoreo">¿Tienes estudio o tienda?</h2>
+    <p>Cuéntanos cuánto usas al mes y te cotizamos por volumen.</p>
+    <a class="boton boton-papel" href="#" data-wa="mayoreo">Preguntar por mayoreo</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="pie-marca">Madrazo</p>
+  <p id="pie-datos">Productos para tatuar</p>
+</footer>
+
+<dialog class="carrito" id="carrito" aria-labelledby="t-carrito">
+  <div class="carrito-cabeza">
+    <h2 id="t-carrito">Tu carrito</h2>
+    <button class="cerrar" id="cerrar" type="button">Cerrar</button>
+  </div>
+  <ul class="carrito-lista" id="carrito-lista"></ul>
+  <div class="carrito-pie" id="carrito-pie">
+    <p class="total"><span id="total-nombre">Total</span><strong id="total"></strong></p>
+    <p class="total-nota" id="total-nota"></p>
+    <a class="boton boton-wa" id="continuar" href="#pedido">Continuar con mi pedido</a>
+    <button class="vaciar" id="vaciar" type="button">Vaciar carrito</button>
+  </div>
+  <div class="carrito-vacio" id="carrito-vacio">
+    <p>Todavía no agregas nada.</p>
+    <a class="boton boton-papel" id="ir-productos" href="#productos">Ver productos</a>
+  </div>
+</dialog>
+<script src="datos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
