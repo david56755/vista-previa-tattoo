@@ -6,6 +6,13 @@ const producto = (n) => DATOS.productos.find((p) => p.nombre === n);
 const tienePrecio = (p) => typeof p.precio === "number" && Number.isFinite(p.precio) && p.precio >= 0;
 const pesos = (n) => n.toLocaleString("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
+// Solo se aceptan links de Mercado Pago, y solo si el producto tiene precio
+function linkPago(p) {
+  try {
+    const u = new URL(p.pago);
+    return tienePrecio(p) && u.protocol === "https:" && ["mpago.la", "link.mercadopago.com.mx", "www.mercadopago.com.mx"].includes(u.host) && !u.username ? u.href : "";
+  } catch { return ""; }
+}
 const LETRAS = ["tradicional", "gotica", "chicana", "fina", "blackwork", "graffiti"];
 
 // Lo guardado en el navegador lo puede cambiar cualquiera: solo se acepta lo que existe en el catálogo
@@ -89,6 +96,12 @@ DATOS.productos.forEach((p) => {
   agregar.addEventListener("click", () => { cambiar(p.nombre, 1); c.lastElementChild.focus(); });
   c.addEventListener("click", () => { if (!carrito.has(p.nombre)) agregar.focus(); });
   f.append(c);
+  if (linkPago(p)) {
+    const a = document.createElement("a");
+    a.className = "pagar"; a.href = linkPago(p); a.textContent = "Pagar una pieza con Mercado Pago"; a.setAttribute("aria-label", `Pagar una pieza de ${p.nombre} con Mercado Pago`);
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+    f.append(a);
+  }
   if (p.puntos?.length) {
     const ul = document.createElement("ul");
     ul.className = "puntos";
