@@ -24,35 +24,34 @@ const DATOS = {
       ]
     },
     {
-      nombre: "Jabón para tatuar", texto: "Para preparar y limpiar la piel", precio: null, letra: "tradicional", giro: true, ilustrativa: true, ejemplo: true,
-      puntos: ["Hace buena espuma", "Se enjuaga fácil", "Rinde mucho"],
+      nombre: "Toallitas húmedas", texto: "Para limpiar mientras trabajas", precio: null, letra: "tradicional", forma: "toallitas", ilustrativa: true, ejemplo: true,
+      puntos: ["Suaves con la piel", "Resistentes", "Empaque que se vuelve a cerrar"],
       datos: {}
     },
     {
-      nombre: "Gel para transfer", texto: "Para pasar tu diseño a la piel", precio: null, letra: "chicana", giro: true, ilustrativa: true, ejemplo: true,
-      puntos: ["Fácil de aplicar", "Trazo parejo", "Seca rápido"],
+      nombre: "Agujas y cartuchos", texto: "Para línea, sombra y relleno", precio: null, letra: "gotica", forma: "caja", ilustrativa: true, ejemplo: true,
+      puntos: ["Para línea y sombra", "Empaque individual", "Varias medidas"],
       datos: {}
     },
     {
-      nombre: "Crema para tatuar", texto: "Para trabajar durante la sesión", precio: null, letra: "blackwork", giro: true, ilustrativa: true, ejemplo: true,
-      puntos: ["Textura ligera", "Fácil de retirar", "Rinde mucho"],
+      nombre: "Tintas", texto: "Negros y colores", precio: null, letra: "chicana", forma: "tinta", ilustrativa: true, ejemplo: true,
+      puntos: ["Colores intensos", "Fácil de aplicar", "Con gotero"],
       datos: {}
     },
     {
-      nombre: "Aceite de cuidado", texto: "Para el tatuaje ya sano", precio: null, letra: "fina", giro: true, ilustrativa: true, ejemplo: true,
-      puntos: ["Textura ligera", "Se absorbe rápido", "Fácil de aplicar"],
+      nombre: "Cuidado del tatuaje", texto: "Para que tu cliente se lo lleve", precio: null, letra: "graffiti", forma: "tarro", ilustrativa: true, ejemplo: true,
+      puntos: ["Textura ligera", "Se absorbe rápido", "Rinde mucho"],
       datos: {}
     },
     {
-      nombre: "Limpiador de estación", texto: "Para dejar lista tu área de trabajo", precio: null, letra: "graffiti", giro: true, ilustrativa: true, ejemplo: true,
-      puntos: ["Limpia superficies", "Seca rápido", "Fácil de usar"],
+      nombre: "Papel transfer", texto: "Para pasar tu diseño a la piel", precio: null, letra: "fina", forma: "cajaPlana", color: "naranja", ilustrativa: true, ejemplo: true,
+      puntos: ["Trazo definido", "Fácil de usar", "Hojas listas para cortar"],
       datos: {}
     },
-    { nombre: "Toallitas húmedas", texto: "Para limpiar mientras trabajas", precio: null, letra: "tradicional", ejemplo: true },
-    { nombre: "Agujas y cartuchos", texto: "Para línea, sombra y relleno", precio: null, letra: "gotica", ejemplo: true },
-    { nombre: "Tintas", texto: "Negros y colores", precio: null, letra: "chicana", ejemplo: true },
-    { nombre: "Papel transfer", texto: "Para pasar tu diseño a la piel", precio: null, letra: "fina", ejemplo: true },
-    { nombre: "Guantes y protección", texto: "Para ti y para tu estación", precio: null, letra: "blackwork", ejemplo: true },
-    { nombre: "Cuidado del tatuaje", texto: "Para que tu cliente se lo lleve", precio: null, letra: "graffiti", ejemplo: true }
+    {
+      nombre: "Guantes y protección", texto: "Para ti y para tu estación", precio: null, letra: "blackwork", forma: "cajaAncha", color: "naranja", ilustrativa: true, ejemplo: true,
+      puntos: ["Buen agarre", "Varias tallas", "Caja fácil de abrir"],
+      datos: {}
+    }
   ]
 };
