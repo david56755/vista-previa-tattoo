@@ -143,7 +143,7 @@ function pintar() {
 }
 if (!numero) {
   $("#borrador").hidden = false;
-  $("#borrador").textContent = "Vista previa: las fotos son de ejemplo y todavía no se envían pedidos.";
+  $("#borrador").textContent = "Vista previa: las fotos y varios productos son de ejemplo, y todavía no se envían pedidos.";
   document.querySelectorAll("[data-wa]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
     $("#aviso").textContent = "En esta vista previa todavía no se envían pedidos.";

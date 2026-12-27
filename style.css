@@ -33,9 +33,9 @@ h2{font:400 clamp(2.5rem,4.9vw,4.2rem)/1.08 var(--titulo);text-wrap:balance;colo
 .acciones{display:flex;flex-wrap:wrap;gap:1rem 1.75rem;align-items:center}
 .enlace-claro{color:var(--hueso);font-weight:600;text-underline-offset:.3em;padding:.6rem 0}
 
-/* Producto estrella: la botella negra resalta sobre el naranja liso */
-.estrella{background:var(--naranja);color:var(--negro);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,6rem);align-items:center;padding:clamp(3.5rem,7vw,6rem) var(--lado);margin-top:clamp(2rem,5vw,4rem)}
-.estrella h2{color:inherit;font-size:clamp(2.1rem,3.4vw,3rem)}
+/* Producto estrella: la botella negra resalta sobre el blanco */
+.estrella{background:var(--hueso);color:var(--negro);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,6rem);align-items:center;padding:clamp(3.5rem,7vw,6rem) var(--lado);margin-top:clamp(2rem,5vw,4rem)}
+.estrella h2{font-size:clamp(2.1rem,3.4vw,3rem)}
 .estrella :focus-visible{outline-color:var(--negro)}
 .estrella-foto{margin:0;display:grid;justify-items:center;gap:.6rem}
 .estrella-foto img{filter:none;width:auto;height:clamp(24rem,52vw,46rem)}
@@ -48,9 +48,9 @@ h2{font:400 clamp(2.5rem,4.9vw,4.2rem)/1.08 var(--titulo);text-wrap:balance;colo
 .destacado .precio:empty{display:none}
 .destacado .puntos{order:-1;flex-basis:100%;margin:0;columns:2;column-gap:2.5rem}
 .destacado .pieza-texto{order:-2}
-.destacado .puntos li{break-inside:avoid;border-color:rgb(0 0 0/.45);font-weight:550}
-.destacado .agregar{background:var(--negro);border-color:var(--negro);min-height:3.6rem;padding:0 2.4rem;font-size:1.15rem}
-.destacado .agregar:hover{background:var(--hueso);color:var(--negro)}
+.destacado .puntos li{break-inside:avoid;border-color:var(--naranja);font-weight:550}
+.destacado .agregar{background:var(--naranja);color:var(--negro);border-color:var(--naranja);min-height:3.6rem;padding:0 2.4rem;font-size:1.15rem}
+.destacado .agregar:hover{background:var(--negro);color:var(--hueso)}
 .destacado .cantidad{border-width:2px}
 .destacado .cantidad button{width:3.4rem;height:3.4rem}
 
