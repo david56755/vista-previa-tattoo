@@ -101,7 +101,7 @@ DATOS.productos.forEach((p) => {
     foto.src = p.foto; foto.alt = `Botella de ${p.nombre} ${DATOS.marca}`;
     montarGiro($(".estrella-foto"), p, 0);
     $("#estrella-texto").append(f); $("#estrella").hidden = false;
-  } else if (EMPAQUES[p.forma]) {
+  } else if (Object.hasOwn(EMPAQUES, p.forma || "")) {
     const t = document.createElement("article"), marco = document.createElement("figure");
     t.className = "tarjeta"; f.className = "ficha"; f.querySelector(".puntos")?.remove(); // los beneficios van en la botella
     t.append(marco, f); $("#tarjetas").append(t); $("#mas").hidden = false;
