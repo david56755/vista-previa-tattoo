@@ -9,6 +9,9 @@ const DATOS = {
       texto: "Limpia colores y negros de manera efectiva",
       precio: null,
       letra: "gotica",
+      estrella: true,
+      foto: "fotos/espuma.webp",
+      ilustrativa: true,
       puntos: [
         "Dermatológicamente comprobada",
         "No invasiva con la piel",

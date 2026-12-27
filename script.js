@@ -40,7 +40,7 @@ function control(nombre) {
 }
 
 // Catálogo
-const filas = new Map();
+const filas = new Map(), estrella = DATOS.productos.find((p) => p.estrella);
 DATOS.productos.forEach((p) => {
   const f = document.createElement("div");
   f.className = "pieza";
@@ -60,9 +60,17 @@ DATOS.productos.forEach((p) => {
     p.puntos.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.append(li); });
     f.append(ul);
   }
-  $("#hoja").append(f);
+  if (p === estrella) {
+    f.className = "destacado";
+    const foto = $(".estrella-foto img");
+    foto.src = p.foto; foto.alt = `Botella de ${p.nombre} ${DATOS.marca}`;
+    $(".estrella-foto figcaption").hidden = !p.ilustrativa;
+    $("#estrella-texto").append(f); $("#estrella").hidden = false;
+  } else $("#hoja").append(f);
   filas.set(p.nombre, { f, agregar, c });
 });
+
+$("#catalogo").hidden = !$("#hoja").children.length;
 
 // Panel del carrito: los renglones se conservan para no perder el foco al cambiar cantidades
 const enPanel = new Map();

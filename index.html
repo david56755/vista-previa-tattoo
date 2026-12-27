@@ -32,7 +32,15 @@
 </header>
 
 <main>
-  <section class="flash" id="productos" aria-labelledby="t-productos">
+  <div id="productos">
+  <section class="estrella" id="estrella" aria-labelledby="t-estrella" hidden>
+    <figure class="estrella-foto"><img alt=""><figcaption hidden>Imagen ilustrativa</figcaption></figure>
+    <div class="estrella-texto" id="estrella-texto">
+      <h2 id="t-estrella">Nuestro producto estrella</h2>
+    </div>
+  </section>
+
+  <section class="flash" id="catalogo" aria-labelledby="t-productos">
     <div class="intro">
       <h2 id="t-productos">¿Qué te hace falta en tu estación?</h2>
       <p>Toca lo que te interesa y se agrega a tu carrito.</p>
@@ -40,6 +48,7 @@
     <img class="flash-foto" src="fotos/estacion.webp" alt="Tatuador con guantes preparando su máquina frente a la estación" loading="lazy">
     <div class="hoja" id="hoja" role="group" aria-labelledby="t-productos"></div>
   </section>
+  </div>
 
   <section class="pedido" id="pedido" aria-labelledby="t-pedido">
     <form class="datos" id="formulario">
