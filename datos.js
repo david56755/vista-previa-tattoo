@@ -11,6 +11,7 @@ const DATOS = {
       letra: "gotica",
       estrella: true,
       foto: "fotos/espuma.webp",
+      giro: "fotos/etiqueta.webp",
       ilustrativa: true,
       puntos: [
         "Dermatológicamente comprobada",

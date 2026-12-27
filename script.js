@@ -39,6 +39,25 @@ function control(nombre) {
   return d;
 }
 
+// Botella que gira; si algo falla se queda la foto fija
+function prepararGiro(p, foto) {
+  const lienzo = $("#botella"), botones = [...document.querySelectorAll("#vistas button")];
+  const marcar = (v) => botones.forEach((b) => { if (b.dataset.vista !== "vuelta") b.setAttribute("aria-pressed", b.dataset.vista === v); });
+  lienzo.setAttribute("aria-label", `Botella de ${p.nombre} ${DATOS.marca} que se puede girar`);
+  const botella = girarBotella(lienzo, p.giro, () => {
+    foto.hidden = true; lienzo.hidden = $("#vistas").hidden = $("#pista").hidden = false;
+    // Una vuelta la primera vez que se ve, para que se note que gira
+    const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ojo.disconnect(); if (!tocada) botella.vuelta(); } }, { threshold: .6 });
+    ojo.observe(lienzo);
+  });
+  let tocada = false;
+  lienzo.addEventListener("arrastre", () => { tocada = true; marcar(""); });
+  botones.forEach((b) => b.addEventListener("click", () => {
+    tocada = true;
+    if (b.dataset.vista === "vuelta") { marcar("frente"); botella.vuelta(); } else { marcar(b.dataset.vista); botella.ver(b.dataset.vista); }
+  }));
+}
+
 // Catálogo
 const filas = new Map(), estrella = DATOS.productos.find((p) => p.estrella);
 DATOS.productos.forEach((p) => {
@@ -64,7 +83,8 @@ DATOS.productos.forEach((p) => {
     f.className = "destacado";
     const foto = $(".estrella-foto img");
     foto.src = p.foto; foto.alt = `Botella de ${p.nombre} ${DATOS.marca}`;
-    $(".estrella-foto figcaption").hidden = !p.ilustrativa;
+    $("#ilustrativa").hidden = !p.ilustrativa;
+    if (p.giro) prepararGiro(p, foto);
     $("#estrella-texto").append(f); $("#estrella").hidden = false;
   } else $("#hoja").append(f);
   filas.set(p.nombre, { f, agregar, c });

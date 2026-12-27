@@ -39,7 +39,13 @@ h2{font:400 clamp(2.5rem,4.9vw,4.2rem)/1.08 var(--titulo);text-wrap:balance;colo
 .estrella :focus-visible{outline-color:var(--negro)}
 .estrella-foto{margin:0;display:grid;justify-items:center;gap:.6rem}
 .estrella-foto img{filter:none;width:auto;height:clamp(24rem,52vw,46rem)}
-.estrella-foto figcaption{font-size:.95rem}
+.estrella-foto canvas{height:clamp(28rem,56vw,46rem);aspect-ratio:900/1290;max-width:100%;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.estrella-foto canvas:active{cursor:grabbing}
+.vistas{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.vistas button{font:600 1rem/1 var(--texto);color:var(--negro);background:none;border:1px solid #7d7d7d;border-radius:.25rem;min-height:2.75rem;padding:0 1rem;cursor:pointer}
+.vistas button:hover{border-color:var(--negro)}
+.vistas button[aria-pressed=true]{background:var(--negro);border-color:var(--negro);color:var(--hueso)}
+.estrella-foto figcaption{text-align:center;font-size:.95rem}
 .destacado{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem 1.5rem}
 .destacado .pieza-texto{flex-basis:100%}
 .destacado strong{display:block;font:400 clamp(4rem,8.6vw,8rem)/.86 "Pirata One",serif;margin:.6rem 0 1.2rem}
