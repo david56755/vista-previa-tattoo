@@ -1,6 +1,6 @@
 const DATOS = {
   marca: "Madrazo",
-  whatsapp: "",
+  whatsapp: "525574589733",
   instagram: "",
   ciudad: "",
   productos: [
@@ -14,15 +14,19 @@ const DATOS = {
       giro: "fotos/etiqueta.webp",
       ilustrativa: true,
       puntos: [
+        "Limpia fácilmente los residuos de tinta",
         "Dermatológicamente comprobada",
         "No invasiva con la piel",
         "Fácil aplicación",
         "Rinde más que otras marcas",
         "Libre de maltrato animal",
         "Refresca durante la sesión",
-        "Ayuda a cerrar poros y evita manchar los colores"
+        "Ayuda a cerrar poros y evita manchar los colores",
+        "Limpieza en cada sesión sin irritar"
       ],
-      datos: {}
+      datos: {
+        contenido: "150 ml"
+      }
     },
     {
       nombre: "Toallitas húmedas",

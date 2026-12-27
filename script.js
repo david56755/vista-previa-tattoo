@@ -86,10 +86,11 @@ const filas = new Map(), estrella = DATOS.productos.find((p) => p.estrella);
 DATOS.productos.forEach((p) => {
   const f = document.createElement("div");
   f.className = "pieza";
-  f.innerHTML = `<div class="pieza-texto"><strong></strong><small></small></div><p class="precio"></p><button class="agregar" type="button">Agregar</button>`;
+  f.innerHTML = `<div class="pieza-texto"><strong></strong><small></small><span class="contenido"></span></div><p class="precio"></p><button class="agregar" type="button">Agregar</button>`;
   f.querySelector("strong").textContent = p.nombre;
   if (LETRAS.includes(p.letra)) f.querySelector("strong").classList.add(`letra-${p.letra}`);
   f.querySelector("small").textContent = p.texto;
+  f.querySelector(".contenido").textContent = p.datos?.contenido || "";
   f.querySelector(".precio").textContent = tienePrecio(p) ? pesos(p.precio) : "";
   const agregar = f.querySelector(".agregar"), c = control(p.nombre);
   agregar.setAttribute("aria-label", `Agregar ${p.nombre} al carrito`);
