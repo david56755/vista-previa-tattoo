@@ -1,6 +1,7 @@
 // Botella que gira: se dibuja en un canvas envolviendo la etiqueta en un cilindro. Sin librerías.
-function girarBotella(lienzo, rutaEtiqueta, alEstarLista) {
-  const c = lienzo.getContext("2d"), etiqueta = new Image();
+// "etiqueta" puede ser la dirección de una imagen o un canvas ya dibujado
+function girarBotella(lienzo, origen, alEstarLista) {
+  const c = lienzo.getContext("2d"), deArchivo = typeof origen === "string", etiqueta = deArchivo ? new Image() : origen;
   const ANCHO = 900, ALTO = 1290, X = ANCHO / 2, MM = 10.4, R = 25 * MM; // MM = pixeles por milímetro
   const ESC = .82, MEDIO = 80.5, ARRIBA = 300, ABAJO = 1225, Y0 = ARRIBA + 118, CURVA = 16, ALTO_ET = 90 * MM * ESC;
   // Giro (radianes) y acercamiento de cada lado; las posiciones salen de la etiqueta
@@ -98,7 +99,66 @@ function girarBotella(lienzo, rutaEtiqueta, alEstarLista) {
   lienzo.addEventListener("pointermove", (e) => { if (desde === null) return; giro += (e.clientX - desde) / (lienzo.clientWidth * R / ANCHO * zoom); desde = e.clientX; pedir(); });
   ["pointerup", "pointercancel"].forEach((n) => lienzo.addEventListener(n, () => { desde = null; }));
 
-  etiqueta.addEventListener("load", () => { alEstarLista(); medir(); new ResizeObserver(medir).observe(lienzo); });
-  etiqueta.src = rutaEtiqueta;
+  const empezar = () => { alEstarLista(); medir(); new ResizeObserver(medir).observe(lienzo); };
+  if (deArchivo) { etiqueta.addEventListener("load", empezar); etiqueta.src = origen; } else setTimeout(empezar);
   return { ver, vuelta };
+}
+
+// Dibuja la etiqueta de un producto con sus datos, con las mismas medidas que la de la espuma (161 x 96 mm)
+const LETRA_ETIQUETA = { tradicional: '"Rye"', gotica: '"Pirata One"', chicana: '"Mr Dafoe"', fina: '"Playball"', blackwork: '"Metal Mania"', graffiti: '"Sedgwick Ave Display"' };
+async function dibujarEtiqueta(p, marca, numero) {
+  const letra = LETRA_ETIQUETA[p.letra] || LETRA_ETIQUETA.gotica, E = 13;
+  await Promise.all([letra, '"Manufacturing Consent"', '"Yesteryear"', '"Archivo"', '600 20px "Archivo"'].map((f) => document.fonts.load(f.startsWith("600") ? f : `20px ${f}`)));
+  const lienzo = document.createElement("canvas"); lienzo.width = 161 * E; lienzo.height = 96 * E;
+  const c = lienzo.getContext("2d"); c.scale(E, E);
+  const g = c.createLinearGradient(0, 96, 0, 0);
+  for (const [t, k] of [[0, "#ff6a00"], [.16, "#e85f00"], [.34, "#8f3a00"], [.52, "#3a1700"], [.7, "#0f0600"], [.82, "#000"]]) g.addColorStop(t, k);
+  c.fillStyle = g; c.fillRect(0, 0, 161, 96);
+
+  // Roseta en puntillismo; cada producto tiene otro número de pétalos
+  const petalos = [8, 12, 6, 16, 10][numero % 5];
+  c.save(); c.beginPath(); c.rect(0, 52, 161, 44); c.clip();
+  for (const [cx, cy, r] of [[80.5, 84, 29], [22, 97, 17], [139, 97, 17]]) {
+    for (let anillo = 1; anillo <= 5; anillo++) {
+      const n = petalos * anillo * 7, base = r * anillo / 5;
+      for (let i = 0; i < n; i++) {
+        const a = i / n * Math.PI * 2, onda = Math.abs(Math.cos(a * petalos / 2 + (anillo % 2) * Math.PI / 2));
+        for (let k = 0; k < 4; k++) {
+          const q = base * (.72 + .28 * onda) - k * r * .028;
+          c.fillStyle = k ? "#ffd9bd" : "#fff"; c.beginPath(); c.arc(cx + Math.cos(a) * q, cy + Math.sin(a) * q, .19 - k * .035, 0, 7); c.fill();
+        }
+      }
+    }
+  }
+  c.restore();
+
+  const poner = (texto, x, y, fuente, color, ancho) => { // baja el tamaño si no cabe
+    let t = fuente[0]; const f = () => { c.font = `${fuente[2] || 400} ${t}px ${fuente[1]}`; };
+    f(); while (c.measureText(texto).width > ancho && t > 2) { t -= .2; f(); }
+    c.fillStyle = color; c.fillText(texto, x, y);
+  };
+  const parrafo = (texto, x, y, t, ancho, color = "#fff", peso = 400) => {
+    c.font = `${peso} ${t}px "Archivo"`; c.fillStyle = color; let linea = "";
+    for (const palabra of texto.split(" ")) {
+      if (linea && c.measureText(`${linea} ${palabra}`).width > ancho) { c.fillText(linea, x, y); y += t * 1.28; linea = palabra; } else linea = linea ? `${linea} ${palabra}` : palabra;
+    }
+    c.fillText(linea, x, y); return y;
+  };
+  // Frente
+  c.textAlign = "center";
+  poner(marca, 80.5, 23.5, [19.7, '"Manufacturing Consent"'], "#fff", 63);
+  poner(p.nombre, 80.5, 37, [9.6, letra], "#ff6a00", 62);
+  parrafo(p.texto || "", 80.5, 43.5, 3.3, 52);
+  // Beneficios
+  c.textAlign = "left";
+  poner("Para tu sesión", 7, 12.5, [5.6, '"Yesteryear"'], "#ff6a00", 37);
+  let y = 15.5;
+  (p.puntos || []).slice(0, 6).forEach((t) => { c.fillStyle = "#ff6a00"; c.fillRect(7, y, 37, .2); y = parrafo(t, 7, y + 5, 3.3, 37) + 3; });
+  // Datos: lo que no se ha puesto sale "por confirmar"
+  y = 11;
+  for (const [titulo, clave] of [["Contenido", "contenido"], ["Modo de uso", "uso"], ["Precauciones", "precauciones"], ["Ingredientes", "ingredientes"], ["Hecho en", "origen"], ["Lote y caducidad", "lote"]]) {
+    y = parrafo(titulo, 116, y, 3, 38, "#ff6a00", 600) + 3.9;
+    y = parrafo(p.datos?.[clave] || "por confirmar", 116, y, 3, 38) + 5.4;
+  }
+  return lienzo;
 }

@@ -39,18 +39,32 @@ function control(nombre) {
   return d;
 }
 
-// Botella que gira; si algo falla se queda la foto fija
-function prepararGiro(p, foto) {
-  const lienzo = $("#botella"), botones = [...document.querySelectorAll("#vistas button")];
+// Botella que gira, con sus botones. Si algo falla se queda la foto fija, cuando la hay
+function montarGiro(marco, p, numero) {
+  const partes = document.createElement("template");
+  partes.innerHTML = `<canvas role="img" hidden></canvas><div class="vistas" role="group" hidden><button type="button" data-vista="frente" aria-pressed="true">Frente</button><button type="button" data-vista="beneficios" aria-pressed="false">Beneficios</button><button type="button" data-vista="datos" aria-pressed="false">Datos</button><button type="button" data-vista="vuelta">Girar 360°</button></div><figcaption><span class="pista" hidden>Arrastra la botella para girarla. </span><span class="ilustrativa" hidden>Imagen ilustrativa</span></figcaption>`;
+  marco.append(partes.content);
+  const m = (q) => marco.querySelector(q), lienzo = m("canvas"), vistas = m(".vistas"), botones = [...vistas.children];
+  m(".ilustrativa").hidden = !p.ilustrativa;
+  if (!p.giro) return;
   const marcar = (v) => botones.forEach((b) => { if (b.dataset.vista !== "vuelta") b.setAttribute("aria-pressed", b.dataset.vista === v); });
   lienzo.setAttribute("aria-label", `Botella de ${p.nombre} ${DATOS.marca} que se puede girar`);
-  const botella = girarBotella(lienzo, p.giro, () => {
-    foto.hidden = true; lienzo.hidden = $("#vistas").hidden = $("#pista").hidden = false;
+  vistas.setAttribute("aria-label", `Girar la botella de ${p.nombre}`);
+  let tocada = false, botella;
+  const lista = () => {
+    const foto = m("img"); if (foto) foto.hidden = true;
+    lienzo.hidden = vistas.hidden = m(".pista").hidden = false;
     // Una vuelta la primera vez que se ve, para que se note que gira
     const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ojo.disconnect(); if (!tocada) botella.vuelta(); } }, { threshold: .6 });
     ojo.observe(lienzo);
-  });
-  let tocada = false;
+  };
+  // Se prepara hasta que está por verse, para que la página abra rápido
+  const cerca = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    cerca.disconnect();
+    botella = girarBotella(lienzo, typeof p.giro === "string" ? p.giro : await dibujarEtiqueta(p, DATOS.marca, numero), lista);
+  }, { rootMargin: "600px" });
+  cerca.observe(marco);
   lienzo.addEventListener("arrastre", () => { tocada = true; marcar(""); });
   botones.forEach((b) => b.addEventListener("click", () => {
     tocada = true;
@@ -83,9 +97,13 @@ DATOS.productos.forEach((p) => {
     f.className = "destacado";
     const foto = $(".estrella-foto img");
     foto.src = p.foto; foto.alt = `Botella de ${p.nombre} ${DATOS.marca}`;
-    $("#ilustrativa").hidden = !p.ilustrativa;
-    if (p.giro) prepararGiro(p, foto);
+    montarGiro($(".estrella-foto"), p, 0);
     $("#estrella-texto").append(f); $("#estrella").hidden = false;
+  } else if (p.giro) {
+    const t = document.createElement("article"), marco = document.createElement("figure");
+    t.className = "tarjeta"; f.className = "ficha"; f.querySelector(".puntos")?.remove(); // los beneficios van en la botella
+    t.append(marco, f); $("#tarjetas").append(t); $("#mas").hidden = false;
+    montarGiro(marco, p, $("#tarjetas").children.length - 1);
   } else $("#hoja").append(f);
   filas.set(p.nombre, { f, agregar, c });
 });
