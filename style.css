@@ -18,11 +18,10 @@ h2{font:400 clamp(2.5rem,4.9vw,4.2rem)/1.08 var(--titulo);text-wrap:balance;colo
 .boton-wa{background:var(--naranja);color:var(--negro)}
 .boton-wa:hover{background:var(--naranja-luz)}
 .boton-papel{background:var(--hueso);color:var(--negro)}
-.boton-papel:hover{background:#ffd9bd}
+.boton-papel:hover{background:var(--naranja)}
 
 /* Portada: la foto sale de lo negro y el nombre se apoya sobre ella */
-.portada{position:relative;min-height:min(94svh,56rem);display:flex;align-items:flex-end;padding:0 var(--lado) clamp(6rem,11vw,9.5rem);overflow:hidden;
-  background:linear-gradient(to top,var(--naranja),#c95300 5%,#7a3200 14%,#3a1700 28%,#0f0600 44%,#000 56%)}
+.portada{position:relative;min-height:min(94svh,56rem);display:flex;align-items:flex-end;padding:0 var(--lado) clamp(2rem,5vw,4rem);overflow:hidden}
 .portada-foto{position:absolute;top:0;right:0;width:74%;height:88%;object-fit:cover;object-position:60% 40%;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 38%),linear-gradient(to top,transparent,#000 46%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right,transparent,#000 38%),linear-gradient(to top,transparent,#000 46%);mask-composite:intersect;
@@ -34,8 +33,8 @@ h2{font:400 clamp(2.5rem,4.9vw,4.2rem)/1.08 var(--titulo);text-wrap:balance;colo
 .acciones{display:flex;flex-wrap:wrap;gap:1rem 1.75rem;align-items:center}
 .enlace-claro{color:var(--hueso);font-weight:600;text-underline-offset:.3em;padding:.6rem 0}
 
-/* Productos: el naranja de la portada se termina de perder aquí */
-.flash{background:linear-gradient(to bottom,var(--naranja),#7a3200 3.5rem,#2a1100 7rem,#000 11rem) no-repeat;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:2.5rem clamp(2rem,6vw,6rem);padding:clamp(10rem,13vw,12rem) var(--lado) clamp(5rem,10vw,9rem);align-items:stretch}
+/* Productos */
+.flash{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:2.5rem clamp(2rem,6vw,6rem);padding:clamp(5rem,10vw,9rem) var(--lado);align-items:stretch}
 .intro{grid-column:2}
 .intro p{margin-top:.8rem;color:var(--humo);font-size:1.15rem}
 .flash-foto{grid-column:1;grid-row:1/3;width:calc(100% + var(--lado));max-width:none;margin-left:calc(var(--lado)*-1);height:100%;min-height:38rem;object-fit:cover;object-position:46% 50%}
@@ -112,14 +111,14 @@ fieldset input:focus-visible+span{outline:3px solid var(--hueso);outline-offset:
 .campo input,.campo textarea{font:400 1.0625rem/1.4 var(--texto);color:inherit;padding:.85rem .9rem;border:1px solid #7d7d7d;border-radius:.25rem;background:var(--mesa);width:100%;resize:vertical}
 .chat{background:var(--mesa);padding:clamp(1.25rem,3vw,2.25rem);display:grid;gap:1.1rem;position:sticky;top:1.5rem}
 .chat-titulo{font-weight:600}
-.burbuja{background:#4a1f00;padding:1rem 1.1rem;border-radius:.9rem .9rem .15rem .9rem;white-space:pre-line;overflow-wrap:anywhere}
+.burbuja{background:var(--hueso);color:var(--negro);padding:1rem 1.1rem;border-radius:.9rem .9rem .15rem .9rem;white-space:pre-line;overflow-wrap:anywhere}
 .aviso:empty{display:none}
 .aviso{font-weight:600}
 .privado{font-size:.95rem;color:var(--humo)}
 
-.mayoreo{position:relative;display:flex;align-items:flex-end;min-height:min(80svh,44rem);padding:clamp(2.5rem,6vw,5rem) var(--lado) clamp(7rem,11vw,9.5rem);overflow:hidden}
+.mayoreo{position:relative;display:flex;align-items:flex-end;min-height:min(80svh,44rem);padding:clamp(2.5rem,6vw,5rem) var(--lado);overflow:hidden}
 .mayoreo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 45%}
-.mayoreo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--naranja),#b84c00 7%,#5c2600 20%,rgb(30 12 0/.85) 42%,rgb(0 0 0/.35) 75%,#000);z-index:1}
+.mayoreo::before{content:"";position:absolute;inset:0;background:rgb(0 0 0/.62);z-index:1}
 .mayoreo-texto{position:relative;z-index:2;display:grid;justify-items:start;gap:1.1rem}
 .mayoreo p{font-size:1.15rem;max-width:46ch}
 footer{padding:2.5rem var(--lado);display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;background:var(--naranja);color:var(--negro)}
@@ -131,7 +130,7 @@ footer :focus-visible,.ver-carrito:focus-visible{outline-color:var(--hueso)}
   .portada-foto{width:100%;height:74%;object-position:64% 50%;-webkit-mask-image:linear-gradient(to top,transparent,#000 50%);mask-image:linear-gradient(to top,transparent,#000 50%)}
   .portada-texto{grid-template-columns:1fr;gap:1.3rem}
   .flash,.pedido{grid-template-columns:minmax(0,1fr)}
-  .flash{padding-top:9rem}
+  .flash{padding-top:4rem}
   .intro,.hoja,.flash-foto{grid-column:1;grid-row:auto}
   .flash-foto{order:-1;width:calc(100% + 2*var(--lado));min-height:0;height:auto;aspect-ratio:5/4}
   .pieza strong[class]{zoom:.86}
